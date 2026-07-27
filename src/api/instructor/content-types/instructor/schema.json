@@ -1,0 +1,23 @@
+{
+  "kind": "collectionType",
+  "collectionName": "instructors",
+  "info": {
+    "singularName": "instructor",
+    "pluralName": "instructors",
+    "displayName": "Instructor",
+    "description": "A studio instructor"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "slug": { "type": "string" },
+    "role": { "type": "string" },
+    "bio": { "type": "text" },
+    "image": { "type": "string" },
+    "photo": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "specialties": { "type": "json" },
+    "order": { "type": "integer", "default": 0 }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "kind": "collectionType",
+  "collectionName": "community_events",
+  "info": {
+    "singularName": "community-event",
+    "pluralName": "community-events",
+    "displayName": "Community Event",
+    "description": "A workshop, showcase, or social event shown on the Events page"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "kicker": { "type": "string" },
+    "date": { "type": "string" },
+    "eventDate": { "type": "date" },
+    "time": { "type": "string" },
+    "venue": { "type": "string" },
+    "kind": { "type": "string" },
+    "description": { "type": "text" },
+    "serviceSlug": { "type": "string" },
+    "image": { "type": "string" },
+    "photo": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "featured": { "type": "boolean", "default": false },
+    "order": { "type": "integer", "default": 0 }
+  }
+}

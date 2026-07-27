@@ -1,0 +1,36 @@
+{
+  "name": "cms",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Strapi application",
+  "scripts": {
+    "build": "strapi build",
+    "console": "strapi console",
+    "deploy": "strapi deploy",
+    "dev": "strapi develop",
+    "develop": "strapi develop",
+    "start": "strapi start",
+    "strapi": "strapi",
+    "upgrade": "npx @strapi/upgrade latest",
+    "upgrade:dry": "npx @strapi/upgrade latest --dry"
+  },
+  "dependencies": {
+    "@strapi/plugin-users-permissions": "5.49.0",
+    "@strapi/provider-email-nodemailer": "^5.51.0",
+    "@strapi/provider-upload-aws-s3": "^5.51.0",
+    "@strapi/strapi": "5.49.0",
+    "better-sqlite3": "12.8.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "^6.0.0",
+    "styled-components": "^6.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0 <=26.x.x",
+    "npm": ">=6.0.0"
+  },
+  "strapi": {
+    "uuid": "5ec203c7-a1ee-4ed5-aa19-e81b4f3f541a",
+    "installId": "9e131c3f8703dc529157c91368869be73a7436a2b1f8dbc2fde761f97728cd01"
+  }
+}

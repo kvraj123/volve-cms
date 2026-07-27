@@ -1,0 +1,24 @@
+{
+  "kind": "collectionType",
+  "collectionName": "dance_classes",
+  "info": {
+    "singularName": "dance-class",
+    "pluralName": "dance-classes",
+    "displayName": "Class",
+    "description": "A dance class offered by the studio"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "slug": { "type": "string" },
+    "style": { "type": "string" },
+    "level": { "type": "string" },
+    "duration": { "type": "string" },
+    "description": { "type": "text" },
+    "image": { "type": "string" },
+    "photo": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "order": { "type": "integer", "default": 0 }
+  }
+}

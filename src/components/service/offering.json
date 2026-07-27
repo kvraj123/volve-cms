@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_service_offerings",
+  "info": {
+    "displayName": "Offering",
+    "description": "One offering within a service (title + description)",
+    "icon": "star"
+  },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "description": { "type": "text" },
+    "icon": { "type": "string" }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "kind": "collectionType",
+  "collectionName": "services",
+  "info": {
+    "singularName": "service",
+    "pluralName": "services",
+    "displayName": "Service",
+    "description": "A Volve world / vertical (Studios, Fitness, Sanctum, Wedding, ...)"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "key": { "type": "string", "required": true },
+    "slug": { "type": "string" },
+    "icon": { "type": "string" },
+    "title": { "type": "string", "required": true },
+    "shortDescription": { "type": "text" },
+    "tagline": { "type": "string" },
+    "heroImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "heroImageUrl": { "type": "string" },
+    "whyTitle": { "type": "string" },
+    "whyPoints": { "type": "json" },
+    "testimonialQuote": { "type": "text" },
+    "testimonialAuthor": { "type": "string" },
+    "offerings": { "type": "component", "repeatable": true, "component": "service.offering" },
+    "plans": { "type": "component", "repeatable": true, "component": "service.plan" },
+    "order": { "type": "integer", "default": 0 }
+  }
+}

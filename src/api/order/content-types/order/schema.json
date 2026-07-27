@@ -1,0 +1,25 @@
+{
+  "kind": "collectionType",
+  "collectionName": "orders",
+  "info": {
+    "singularName": "order",
+    "pluralName": "orders",
+    "displayName": "Order",
+    "description": "A completed booking: which events a user booked + payment info"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "reference": { "type": "string" },
+    "items": { "type": "json" },
+    "total": { "type": "integer" },
+    "currency": { "type": "string", "default": "INR" },
+    "status": { "type": "string", "default": "paid" },
+    "email": { "type": "string" },
+    "customerName": { "type": "string" },
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    }
+  }
+}

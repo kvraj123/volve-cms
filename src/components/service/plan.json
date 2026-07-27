@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_service_plans",
+  "info": {
+    "displayName": "Plan",
+    "description": "A pricing plan (name, price, features)",
+    "icon": "coin"
+  },
+  "options": {},
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "price": { "type": "integer" },
+    "period": { "type": "string" },
+    "features": { "type": "text" },
+    "highlighted": { "type": "boolean", "default": false }
+  }
+}

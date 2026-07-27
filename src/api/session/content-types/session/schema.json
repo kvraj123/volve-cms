@@ -1,0 +1,26 @@
+{
+  "kind": "collectionType",
+  "collectionName": "sessions",
+  "info": {
+    "singularName": "session",
+    "pluralName": "sessions",
+    "displayName": "Session",
+    "description": "A dated, bookable class session shown on the schedule calendar"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "instructor": { "type": "string" },
+    "date": { "type": "date", "required": true },
+    "startTime": { "type": "string" },
+    "endTime": { "type": "string" },
+    "level": { "type": "string", "default": "All" },
+    "mode": { "type": "string", "default": "Offline" },
+    "description": { "type": "text" },
+    "image": { "type": "string" },
+    "photo": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "prices": { "type": "json" }
+  }
+}
