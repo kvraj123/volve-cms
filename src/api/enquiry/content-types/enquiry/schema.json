@@ -1,0 +1,20 @@
+{
+  "kind": "collectionType",
+  "collectionName": "enquiries",
+  "info": {
+    "singularName": "enquiry",
+    "pluralName": "enquiries",
+    "displayName": "Enquiry",
+    "description": "A message sent from the website contact form"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "email": { "type": "email", "required": true },
+    "phone": { "type": "string" },
+    "interest": { "type": "string" },
+    "message": { "type": "text" },
+    "status": { "type": "string", "default": "new" },
+    "handled": { "type": "boolean", "default": false }
+  }
+}

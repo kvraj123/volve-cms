@@ -1,6 +1,7 @@
 'use strict';
 const { createCoreController } = require('@strapi/strapi').factories;
-const { paymentSuccessHtml, joiningHtml } = require('../../../utils/emails');
+const { bookingHtml, bookingText } = require('../../../utils/emails');
+const { sendMail } = require('../../../utils/mailer');
 
 module.exports = createCoreController('api::order.order', ({ strapi }) => ({
   // POST /api/orders/checkout — record a paid booking for the logged-in user + email them.
@@ -25,15 +26,15 @@ module.exports = createCoreController('api::order.order', ({ strapi }) => ({
       },
     });
 
-    // Send confirmation emails (best-effort — booking still succeeds if SMTP isn't configured).
-    try {
-      const email = strapi.plugin('email').service('email');
-      await email.send({ to: user.email, subject: 'Your Volve payment is confirmed', html: paymentSuccessHtml(order) });
-      await email.send({ to: user.email, subject: 'Your Volve class details', html: joiningHtml(order) });
-      strapi.log.info(`[order] confirmation emails sent to ${user.email}`);
-    } catch (e) {
-      strapi.log.warn(`[order] email not sent (SMTP not configured?): ${e.message}`);
-    }
+    // One confirmation email that doubles as the entry pass: receipt + class details +
+    // the reference the front desk checks in against. Best-effort — sendMail never throws,
+    // so the booking still succeeds if SMTP is unconfigured or down.
+    await sendMail(strapi, {
+      to: user.email,
+      subject: `Booking confirmed · ${reference} — see you on the floor`,
+      html: bookingHtml(order),
+      text: bookingText(order),
+    });
 
     ctx.body = { data: order };
   },

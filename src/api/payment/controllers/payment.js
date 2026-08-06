@@ -14,7 +14,23 @@ const crypto = require('crypto');
  * No 'razorpay' npm package needed — we call the REST API with global fetch.
  */
 module.exports = {
+  // GET /api/payment/config — lets the frontend know which mode it's in *without*
+  // creating a throwaway Razorpay order. keyId is public (it ships in the checkout
+  // widget); the secret never leaves the server.
+  async config(ctx) {
+    const keyId = process.env.RAZORPAY_KEY_ID;
+    const keySecret = process.env.RAZORPAY_KEY_SECRET;
+    return {
+      demo: !keyId || !keySecret,
+      testMode: Boolean(keyId && keyId.startsWith('rzp_test')),
+      keyId: keyId || null,
+    };
+  },
+
   async order(ctx) {
+    // NOTE: `amount` is client-supplied. That is a known gap — the server should derive
+    // it from the cart items instead, otherwise a caller can pay ₹1 for a ₹6,500 pass.
+    // Deliberately left as-is for now (gateway-wiring pass only); fix before going live.
     const { amount, currency = 'INR' } = ctx.request.body || {};
     if (!amount || amount <= 0) return ctx.badRequest('amount required');
 

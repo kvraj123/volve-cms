@@ -12,6 +12,9 @@
  * when it falls back to local data. Clear proof the switch works.
  */
 
+const { welcomeHtml, welcomeText } = require('./utils/emails');
+const { sendMail } = require('./utils/mailer');
+
 const UIDS = [
   'api::dance-class.dance-class',
   'api::instructor.instructor',
@@ -73,6 +76,36 @@ async function setAuthenticatedPermissions(strapi, actions) {
       strapi.log.info(`[seed] authenticated permission enabled: ${action}`);
     }
   }
+}
+
+/**
+ * Send the welcome email whenever an account is created.
+ *
+ * Subscribed at the DATABASE layer on purpose: every signup path lands here —
+ * `POST /api/auth/local/register`, Google SSO (`/api/connect/google`, where
+ * users-permissions creates the user itself), and an admin adding a user by hand.
+ * Hooking the register controller instead would silently miss SSO signups.
+ *
+ * Deliberately NOT awaited: a slow or dead SMTP host must not hold up the
+ * registration response. sendMail swallows its own errors, so nothing can reject
+ * here and no signup can fail because of email.
+ */
+function enableWelcomeEmail(strapi) {
+  strapi.db.lifecycles.subscribe({
+    models: ['plugin::users-permissions.user'],
+
+    afterCreate(event) {
+      const user = event.result || {};
+      if (!user.email) return;
+      void sendMail(strapi, {
+        to: user.email,
+        subject: 'Welcome to VOLVE — your account is ready',
+        html: welcomeHtml(user),
+        text: welcomeText(user),
+      });
+    },
+  });
+  strapi.log.info('[email] welcome-email hook active on user creation');
 }
 
 async function seed(strapi, uid, rows) {
@@ -468,6 +501,7 @@ module.exports = {
   register() {},
 
   async bootstrap({ strapi }) {
+    enableWelcomeEmail(strapi);
     await setPublicPermissions(strapi);
     await setAuthenticatedPermissions(strapi, ['api::order.order.checkout', 'api::order.order.mine']);
     await seed(strapi, 'api::dance-class.dance-class', CLASSES);
