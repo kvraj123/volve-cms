@@ -704,7 +704,7 @@ export interface ApiInstructorInstructor extends Struct.CollectionTypeSchema {
 export interface ApiOrderOrder extends Struct.CollectionTypeSchema {
   collectionName: 'orders';
   info: {
-    description: 'A completed booking: which events a user booked + payment info';
+    description: "A booking: which sessions/passes a user bought + payment info. Created as 'pending' by POST /api/payment/order and only flipped to 'paid' once POST /api/payment/verify checks the Razorpay signature.";
     displayName: 'Order';
     pluralName: 'orders';
     singularName: 'order';
@@ -724,8 +724,10 @@ export interface ApiOrderOrder extends Struct.CollectionTypeSchema {
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::order.order'> &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
+    razorpayOrderId: Schema.Attribute.String;
+    razorpayPaymentId: Schema.Attribute.String;
     reference: Schema.Attribute.String;
-    status: Schema.Attribute.String & Schema.Attribute.DefaultTo<'paid'>;
+    status: Schema.Attribute.String & Schema.Attribute.DefaultTo<'pending'>;
     total: Schema.Attribute.Integer;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &

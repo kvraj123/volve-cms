@@ -108,6 +108,49 @@ function enableWelcomeEmail(strapi) {
   strapi.log.info('[email] welcome-email hook active on user creation');
 }
 
+/**
+ * Configure Google SSO from the environment instead of by hand in the admin panel.
+ *
+ * Two different URLs are involved and mixing them up is the usual reason SSO
+ * "silently doesn't work":
+ *   - Google's *Authorised redirect URI* must be
+ *       <PUBLIC_URL>/api/connect/google/callback      (the Strapi side)
+ *     PUBLIC_URL comes from config/server.js — without it Strapi builds this from
+ *     the request and, behind nginx, gets `http://localhost:1337`, which Google
+ *     then rejects as a redirect_uri mismatch.
+ *   - `callback` below is where Strapi sends the browser *after* a successful
+ *     login, i.e. the Angular route that trades the access token for a JWT
+ *       <FRONTEND_URL>/connect/google/redirect       (pages/google-redirect.component.ts)
+ *
+ * Only runs when both env vars are set; otherwise whatever is configured in the
+ * admin panel is left untouched.
+ */
+async function configureGoogleProvider(strapi) {
+  const key = process.env.GOOGLE_CLIENT_ID;
+  const secret = process.env.GOOGLE_CLIENT_SECRET;
+  if (!key || !secret) {
+    strapi.log.info('[sso] GOOGLE_CLIENT_ID/SECRET not set — leaving provider config as-is');
+    return;
+  }
+
+  const frontend = (process.env.FRONTEND_URL || process.env.SITE_URL || 'http://localhost:4200').replace(/\/$/, '');
+  const store = strapi.store({ type: 'plugin', name: 'users-permissions', key: 'grant' });
+  const grant = (await store.get()) || {};
+
+  grant.google = {
+    ...(grant.google || {}),
+    enabled: true,
+    icon: 'google',
+    key,
+    secret,
+    callback: `${frontend}/connect/google/redirect`,
+    scope: ['email', 'profile'],
+  };
+
+  await store.set({ value: grant });
+  strapi.log.info(`[sso] Google provider enabled → returns to ${frontend}/connect/google/redirect`);
+}
+
 async function seed(strapi, uid, rows) {
   const count = await strapi.db.query(uid).count();
   if (count > 0) return;
@@ -503,7 +546,15 @@ module.exports = {
   async bootstrap({ strapi }) {
     enableWelcomeEmail(strapi);
     await setPublicPermissions(strapi);
-    await setAuthenticatedPermissions(strapi, ['api::order.order.checkout', 'api::order.order.mine']);
+    // The money path is JWT-only: quote/order/verify used to be public, which is how
+    // a client could name its own price. `order.checkout` is gone entirely.
+    await setAuthenticatedPermissions(strapi, [
+      'api::order.order.mine',
+      'api::payment.payment.quote',
+      'api::payment.payment.order',
+      'api::payment.payment.verify',
+    ]);
+    await configureGoogleProvider(strapi);
     await seed(strapi, 'api::dance-class.dance-class', CLASSES);
     await seed(strapi, 'api::instructor.instructor', INSTRUCTORS);
     await seed(strapi, 'api::testimonial.testimonial', TESTIMONIALS);

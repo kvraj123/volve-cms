@@ -9,11 +9,13 @@
  * add AWS WAF rate rules at CloudFront (defence in depth).
  */
 
+const crypto = require('crypto');
+
 const WINDOW_MS = 60 * 1000;
 
 const LIMITS = {
   auth: 5,        // login / register / forgot-password / OTP   — per IP
-  payment: 15,    // /payment/* and /orders/checkout            — per user/IP
+  payment: 15,    // /payment/* (quote, order, verify)          — per user/IP
   search: 30,     // full-text search (?_q=)                    — per IP
   authed: 300,    // authenticated user APIs                    — per JWT
   publicGet: 100, // public GET                                 — per IP
@@ -43,12 +45,19 @@ module.exports = () => async (ctx, next) => {
 
   const ip = ctx.ip || 'unknown';
   const bearer = ctx.request.header.authorization || '';
-  const tokenKey = bearer.startsWith('Bearer ') ? bearer.slice(7, 40) : null;
+
+  // Hash the WHOLE token. Slicing a fixed prefix off a JWT does not identify the
+  // user: the first 36 characters are the base64 of the constant `{"alg":"HS256",
+  // "typ":"JWT"}` header, so every logged-in visitor would land in one shared
+  // bucket and a single person checking out could 429 everybody else.
+  const tokenKey = bearer.startsWith('Bearer ')
+    ? crypto.createHash('sha256').update(bearer.slice(7)).digest('hex').slice(0, 32)
+    : null;
 
   let limit, key;
   if (path.startsWith('/api/auth') || path.includes('/otp')) {
     limit = LIMITS.auth; key = `auth:${ip}`;
-  } else if (path.startsWith('/api/payment') || path.startsWith('/api/orders/checkout')) {
+  } else if (path.startsWith('/api/payment')) {
     limit = LIMITS.payment; key = `pay:${tokenKey || ip}`;
   } else if (tokenKey) {
     limit = LIMITS.authed; key = `authed:${tokenKey}`;

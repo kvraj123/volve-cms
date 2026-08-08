@@ -5,7 +5,7 @@
     "singularName": "order",
     "pluralName": "orders",
     "displayName": "Order",
-    "description": "A completed booking: which events a user booked + payment info"
+    "description": "A booking: which sessions/passes a user bought + payment info. Created as 'pending' by POST /api/payment/order and only flipped to 'paid' once POST /api/payment/verify checks the Razorpay signature."
   },
   "options": { "draftAndPublish": false },
   "attributes": {
@@ -13,7 +13,9 @@
     "items": { "type": "json" },
     "total": { "type": "integer" },
     "currency": { "type": "string", "default": "INR" },
-    "status": { "type": "string", "default": "paid" },
+    "status": { "type": "string", "default": "pending" },
+    "razorpayOrderId": { "type": "string" },
+    "razorpayPaymentId": { "type": "string" },
     "email": { "type": "string" },
     "customerName": { "type": "string" },
     "user": {
