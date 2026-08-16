@@ -1,0 +1,34 @@
+{
+  "kind": "singleType",
+  "collectionName": "home_pages",
+  "info": {
+    "singularName": "home-page",
+    "pluralName": "home-pages",
+    "displayName": "Home Page",
+    "description": "Editable copy for the home page: hero, the Pillars strip, the Explore Our World heading, the Values grid, the stats strip and the closing CTA. The service cards and the testimonial are NOT here — they come from the Service and Testimonial collections."
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "heroEyebrow": { "type": "string", "default": "Welcome to Volve" },
+    "heroLede": { "type": "text", "default": "Discover experiences that move, inspire & transform." },
+    "heroPrimaryLabel": { "type": "string", "default": "Explore Our World" },
+    "heroSecondaryLabel": { "type": "string", "default": "Book a Trial" },
+    "heroLogo": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "heroLogoUrl": { "type": "customField", "customField": "global::image-url" },
+
+    "pillars": { "type": "component", "repeatable": true, "component": "home.feature-item" },
+
+    "exploreHeading": { "type": "string", "default": "Explore Our World" },
+    "exploreSub": { "type": "text", "default": "Many paths, one journey. Discover the experiences that move you." },
+
+    "valuesHeading": { "type": "string" },
+    "values": { "type": "component", "repeatable": true, "component": "home.feature-item" },
+
+    "stats": { "type": "component", "repeatable": true, "component": "home.stat" },
+
+    "ctaHeading": { "type": "string", "default": "Ready to begin your journey?" },
+    "ctaText": { "type": "text", "default": "Join Volve and evolve with every step. Book a trial or explore everything we offer." },
+    "ctaPrimaryLabel": { "type": "string", "default": "Book Your Trial" },
+    "ctaSecondaryLabel": { "type": "string", "default": "View Our Services" }
+  }
+}

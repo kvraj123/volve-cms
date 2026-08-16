@@ -11,13 +11,36 @@
     "draftAndPublish": false
   },
   "attributes": {
-    "name": { "type": "string", "required": true },
-    "slug": { "type": "string" },
-    "role": { "type": "string" },
-    "bio": { "type": "text" },
-    "image": { "type": "string" },
-    "photo": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
-    "specialties": { "type": "json" },
-    "order": { "type": "integer", "default": 0 }
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "bio": {
+      "type": "text"
+    },
+    "image": {
+      "type": "customField",
+      "customField": "global::image-url"
+    },
+    "photo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "specialties": {
+      "type": "json"
+    },
+    "order": {
+      "type": "integer",
+      "default": 0
+    }
   }
 }

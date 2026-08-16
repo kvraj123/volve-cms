@@ -11,16 +11,47 @@
     "draftAndPublish": false
   },
   "attributes": {
-    "title": { "type": "string", "required": true },
-    "instructor": { "type": "string" },
-    "date": { "type": "date", "required": true },
-    "startTime": { "type": "string" },
-    "endTime": { "type": "string" },
-    "level": { "type": "string", "default": "All" },
-    "mode": { "type": "string", "default": "Offline" },
-    "description": { "type": "text" },
-    "image": { "type": "string" },
-    "photo": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
-    "prices": { "type": "json" }
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "instructor": {
+      "type": "string"
+    },
+    "date": {
+      "type": "date",
+      "required": true
+    },
+    "startTime": {
+      "type": "string"
+    },
+    "endTime": {
+      "type": "string"
+    },
+    "level": {
+      "type": "string",
+      "default": "All"
+    },
+    "mode": {
+      "type": "string",
+      "default": "Offline"
+    },
+    "description": {
+      "type": "text"
+    },
+    "image": {
+      "type": "customField",
+      "customField": "global::image-url"
+    },
+    "photo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "prices": {
+      "type": "json"
+    }
   }
 }

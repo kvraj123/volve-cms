@@ -28,7 +28,7 @@ const UIDS = [
 ];
 
 // Single types expose only `find` (there is no findOne route for them).
-const SINGLE_UIDS = ['api::about-page.about-page'];
+const SINGLE_UIDS = ['api::about-page.about-page', 'api::home-page.home-page'];
 
 // YYYY-MM-DD for "today + n days" (local) — seeds always land on current/future dates.
 function dayOffset(n) {
@@ -474,6 +474,43 @@ const TEAM = [
 ];
 
 // About page copy (single type). Paragraphs are one per line in `storyBody`.
+// Home page copy. Mirrors the Angular HARDCODED.homePage fallback exactly, so
+// switching to CMS changes nothing visually until someone edits it. The service
+// cards and the testimonial on that page are NOT here — they already come from
+// the Service and Testimonial collections.
+const HOME_PAGE = {
+  heroEyebrow: 'Welcome to Volve',
+  heroLede: 'Discover experiences that move, inspire & transform.',
+  heroPrimaryLabel: 'Explore Our World',
+  heroSecondaryLabel: 'Book a Trial',
+  heroLogoUrl:
+    'https://myvolve-634848780496-ap-south-1-an.s3.ap-south-1.amazonaws.com/frontend/hero-logo.png',
+  pillars: [
+    { icon: 'arts', title: 'Arts', text: 'Creative expression for every soul.' },
+    { icon: 'movement', title: 'Movement', text: 'Strength, grace and flow in motion.' },
+    { icon: 'community', title: 'Community', text: 'A family that grows and uplifts.' },
+    { icon: 'transformation', title: 'Transformation', text: 'Real change that lasts a lifetime.' },
+  ],
+  exploreHeading: 'Explore Our World',
+  exploreSub: 'Many paths, one journey. Discover the experiences that move you.',
+  values: [
+    { icon: 'instructors', title: 'Expert Instructors', text: 'Passionate professionals guiding your growth.' },
+    { icon: 'holistic', title: 'Holistic Approach', text: 'Mind, body & soul in perfect balance.' },
+    { icon: 'inclusive', title: 'Inclusive Space', text: 'Everyone is welcome. Everyone belongs.' },
+    { icon: 'transformation', title: 'Transformative Impact', text: 'Real change that lasts a lifetime.' },
+  ],
+  stats: [
+    { value: '10K+', label: 'Lives Moved' },
+    { value: '8', label: 'Experiences' },
+    { value: '50+', label: 'Weekly Classes' },
+    { value: '100%', label: 'Positive Vibes' },
+  ],
+  ctaHeading: 'Ready to begin your journey?',
+  ctaText: 'Join Volve and evolve with every step. Book a trial or explore everything we offer.',
+  ctaPrimaryLabel: 'Book Your Trial',
+  ctaSecondaryLabel: 'View Our Services',
+};
+
 const ABOUT_PAGE = {
   storyEyebrow: 'How It Began',
   storyHeading: 'Rooted in Andheri, reaching further',
@@ -541,7 +578,17 @@ async function ensureFeaturedEvent(strapi) {
 }
 
 module.exports = {
-  register() {},
+  register({ strapi }) {
+    // The plain-string URL field that pairs with each media field (e.g. `image`
+    // next to `photo`). Registering it as a custom field swaps the bare text
+    // input in the admin for a thumbnail preview + "Remove image" button —
+    // see `src/admin/components/ImageUrlInput.jsx`.
+    //
+    // No `plugin` key, so the UID is `global::image-url`. The stored type stays
+    // `string`, so the DB column, the seeds below and the REST payload the
+    // Angular app reads are all unchanged.
+    strapi.customFields.register({ name: 'image-url', type: 'string' });
+  },
 
   async bootstrap({ strapi }) {
     enableWelcomeEmail(strapi);
@@ -565,6 +612,7 @@ module.exports = {
     await seed(strapi, 'api::blog-post.blog-post', BLOGS);
     await seed(strapi, 'api::team-member.team-member', TEAM);
     await seedSingle(strapi, 'api::about-page.about-page', ABOUT_PAGE);
+    await seedSingle(strapi, 'api::home-page.home-page', HOME_PAGE);
     await upgradeEvents(strapi);
     await ensureFeaturedEvent(strapi);
   },

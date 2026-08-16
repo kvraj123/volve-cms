@@ -468,7 +468,8 @@ export interface ApiAboutPageAboutPage extends Struct.SingleTypeSchema {
     storyHeading: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Rooted in Andheri, reaching further'>;
     storyImage: Schema.Attribute.Media<'images'>;
-    storyImageUrl: Schema.Attribute.String;
+    storyImageUrl: Schema.Attribute.String &
+      Schema.Attribute.CustomField<'global::image-url'>;
     teamEyebrow: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'The People'>;
     teamHeading: Schema.Attribute.String &
@@ -495,7 +496,8 @@ export interface ApiBlogPostBlogPost extends Struct.CollectionTypeSchema {
     body: Schema.Attribute.RichText;
     category: Schema.Attribute.String;
     cover: Schema.Attribute.Media<'images'>;
-    coverUrl: Schema.Attribute.String;
+    coverUrl: Schema.Attribute.String &
+      Schema.Attribute.CustomField<'global::image-url'>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -538,7 +540,8 @@ export interface ApiCommunityEventCommunityEvent
     description: Schema.Attribute.Text;
     eventDate: Schema.Attribute.Date;
     featured: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
-    image: Schema.Attribute.String;
+    image: Schema.Attribute.String &
+      Schema.Attribute.CustomField<'global::image-url'>;
     kicker: Schema.Attribute.String;
     kind: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
@@ -577,7 +580,8 @@ export interface ApiDanceClassDanceClass extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
     description: Schema.Attribute.Text;
     duration: Schema.Attribute.String;
-    image: Schema.Attribute.String;
+    image: Schema.Attribute.String &
+      Schema.Attribute.CustomField<'global::image-url'>;
     level: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
@@ -649,7 +653,8 @@ export interface ApiGalleryItemGalleryItem extends Struct.CollectionTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     image: Schema.Attribute.Media<'images'>;
-    imageUrl: Schema.Attribute.String;
+    imageUrl: Schema.Attribute.String &
+      Schema.Attribute.CustomField<'global::image-url'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -662,6 +667,61 @@ export interface ApiGalleryItemGalleryItem extends Struct.CollectionTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+  };
+}
+
+export interface ApiHomePageHomePage extends Struct.SingleTypeSchema {
+  collectionName: 'home_pages';
+  info: {
+    description: 'Editable copy for the home page: hero, the Pillars strip, the Explore Our World heading, the Values grid, the stats strip and the closing CTA. The service cards and the testimonial are NOT here \u2014 they come from the Service and Testimonial collections.';
+    displayName: 'Home Page';
+    pluralName: 'home-pages';
+    singularName: 'home-page';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    ctaHeading: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Ready to begin your journey?'>;
+    ctaPrimaryLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Book Your Trial'>;
+    ctaSecondaryLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'View Our Services'>;
+    ctaText: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'Join Volve and evolve with every step. Book a trial or explore everything we offer.'>;
+    exploreHeading: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Explore Our World'>;
+    exploreSub: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'Many paths, one journey. Discover the experiences that move you.'>;
+    heroEyebrow: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Welcome to Volve'>;
+    heroLede: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'Discover experiences that move, inspire & transform.'>;
+    heroLogo: Schema.Attribute.Media<'images'>;
+    heroLogoUrl: Schema.Attribute.String &
+      Schema.Attribute.CustomField<'global::image-url'>;
+    heroPrimaryLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Explore Our World'>;
+    heroSecondaryLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Book a Trial'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::home-page.home-page'
+    > &
+      Schema.Attribute.Private;
+    pillars: Schema.Attribute.Component<'home.feature-item', true>;
+    publishedAt: Schema.Attribute.DateTime;
+    stats: Schema.Attribute.Component<'home.stat', true>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    values: Schema.Attribute.Component<'home.feature-item', true>;
+    valuesHeading: Schema.Attribute.String;
   };
 }
 
@@ -681,7 +741,8 @@ export interface ApiInstructorInstructor extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    image: Schema.Attribute.String;
+    image: Schema.Attribute.String &
+      Schema.Attribute.CustomField<'global::image-url'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -755,7 +816,8 @@ export interface ApiServiceService extends Struct.CollectionTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     heroImage: Schema.Attribute.Media<'images'>;
-    heroImageUrl: Schema.Attribute.String;
+    heroImageUrl: Schema.Attribute.String &
+      Schema.Attribute.CustomField<'global::image-url'>;
     icon: Schema.Attribute.String;
     key: Schema.Attribute.String & Schema.Attribute.Required;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
@@ -800,7 +862,8 @@ export interface ApiSessionSession extends Struct.CollectionTypeSchema {
     date: Schema.Attribute.Date & Schema.Attribute.Required;
     description: Schema.Attribute.Text;
     endTime: Schema.Attribute.String;
-    image: Schema.Attribute.String;
+    image: Schema.Attribute.String &
+      Schema.Attribute.CustomField<'global::image-url'>;
     instructor: Schema.Attribute.String;
     level: Schema.Attribute.String & Schema.Attribute.DefaultTo<'All'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
@@ -837,7 +900,8 @@ export interface ApiTeamMemberTeamMember extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    image: Schema.Attribute.String;
+    image: Schema.Attribute.String &
+      Schema.Attribute.CustomField<'global::image-url'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -1404,6 +1468,7 @@ declare module '@strapi/strapi' {
       'api::dance-class.dance-class': ApiDanceClassDanceClass;
       'api::enquiry.enquiry': ApiEnquiryEnquiry;
       'api::gallery-item.gallery-item': ApiGalleryItemGalleryItem;
+      'api::home-page.home-page': ApiHomePageHomePage;
       'api::instructor.instructor': ApiInstructorInstructor;
       'api::order.order': ApiOrderOrder;
       'api::service.service': ApiServiceService;

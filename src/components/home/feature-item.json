@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_home_feature_items",
+  "info": {
+    "displayName": "Feature Item",
+    "description": "An icon + title + one-liner. Used for both the Pillars strip and the Values grid on the home page.",
+    "icon": "star"
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "arts",
+        "movement",
+        "community",
+        "transformation",
+        "instructors",
+        "holistic",
+        "inclusive"
+      ],
+      "default": "arts",
+      "required": true
+    },
+    "title": { "type": "string", "required": true },
+    "text": { "type": "string" }
+  }
+}

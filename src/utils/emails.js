@@ -20,7 +20,8 @@
  *   bookingHtml(order) — sent on checkout; doubles as the entry pass shown at the studio
  */
 
-const VENUE = 'Volve Studio, Andheri West, Mumbai 400053';
+const VENUE =
+  'Room No.128, Aram Nagar Part-1, Seven Bungalows, Andheri (W), Mumbai-400006.';
 const SITE = (process.env.SITE_URL || 'https://myvolve.com').replace(/\/$/, '');
 const LOGO =
   process.env.EMAIL_LOGO_URL ||

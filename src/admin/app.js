@@ -1,6 +1,7 @@
 import VolveLogo from './extensions/volve-logo.svg';
 import VolveIcon from './extensions/volve-icon.svg';
 import WidgetIcon from './components/WidgetIcon';
+import ImageIcon from './components/ImageIcon';
 
 export default {
   config: {
@@ -24,22 +25,56 @@ export default {
     tutorials: false,
     notifications: { releases: false },
   },
-  bootstrap(app) {
+  /**
+   * The registration APIs live HERE, not in bootstrap().
+   *
+   * `register(app)` receives the full StrapiApp — `customFields`, `widgets`,
+   * `router`, `rbac`, the lot. `bootstrap(app)` receives a much smaller facade
+   * with only `addComponents, addFields, addMenuLink, addReducers,
+   * addSettingsLink, addSettingsLinks, getPlugin, registerHook`. Calling
+   * `app.customFields.register(...)` there throws "Cannot read properties of
+   * undefined" during admin boot, which white-screens the whole panel.
+   * (CLAUDE.md gotcha #17.)
+   */
+  register(app) {
+    // The `global::image-url` custom field — the plain-string URL that pairs
+    // with each media field. Replaces the bare text input with a thumbnail
+    // preview + "Remove image" button. Registered server-side in
+    // `src/index.js` register(); the pair must match or the admin silently
+    // falls back to a plain input.
+    app.customFields.register({
+      name: 'image-url',
+      type: 'string',
+      icon: ImageIcon,
+      intlLabel: { id: 'volve.imageUrl.label', defaultMessage: 'Image URL' },
+      intlDescription: {
+        id: 'volve.imageUrl.description',
+        defaultMessage: 'Auto-filled from the media field above. Preview + remove.',
+      },
+      components: {
+        Input: async () => import('./components/ImageUrlInput'),
+      },
+    });
+
     // Homepage analytics widget (bookings / revenue / customers).
-    // Guarded: if the widget API isn't present in this Strapi version, it no-ops
-    // instead of breaking the admin.
+    // Caught rather than guarded: a silent `if (app.widgets)` check is how this
+    // spent a long time never rendering at all. Log loudly, but don't take the
+    // admin down if a Strapi upgrade moves the API.
     try {
-      if (app && app.widgets && typeof app.widgets.register === 'function') {
-        app.widgets.register({
-          id: 'volve-bookings',
-          icon: WidgetIcon,
-          title: { id: 'volve.bookings.title', defaultMessage: 'Bookings & Customers' },
-          component: async () => (await import('./components/StatsWidget')).default,
-        });
-      }
+      app.widgets.register({
+        id: 'volve-bookings',
+        icon: WidgetIcon,
+        title: { id: 'volve.bookings.title', defaultMessage: 'Bookings & Customers' },
+        component: async () => (await import('./components/StatsWidget')).default,
+      });
     } catch (e) {
-      // widget API differs — ignore
+      console.error('[volve] widget registration failed — check the Strapi widgets API', e);
     }
+  },
+
+  bootstrap() {
+    // DOM-level tweaks only. Anything that registers with the admin belongs in
+    // register() above, where the full app instance is available.
 
     // Strapi CE doesn't expose the admin tab title/favicon via config, so set them directly.
     const applyBrand = () => {

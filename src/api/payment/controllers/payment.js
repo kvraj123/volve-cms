@@ -192,7 +192,7 @@ module.exports = {
       const [paid] = await findOrder(user.id, { ...match, status: 'paid' });
       if (paid) return { valid: true, reference: paid.reference, order: paid };
       return ctx.badRequest(
-        'We could not find that booking. Please contact us at hello@myvolve.com before paying again.'
+        'We could not find that booking. Please contact us at karan@myvolve.com before paying again.'
       );
     }
 

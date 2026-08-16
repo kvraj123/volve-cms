@@ -7,18 +7,50 @@
     "displayName": "Blog Post",
     "description": "A blog article"
   },
-  "options": { "draftAndPublish": false },
+  "options": {
+    "draftAndPublish": false
+  },
   "attributes": {
-    "title": { "type": "string", "required": true },
-    "slug": { "type": "string" },
-    "excerpt": { "type": "text" },
-    "body": { "type": "richtext" },
-    "author": { "type": "string" },
-    "category": { "type": "string" },
-    "date": { "type": "date" },
-    "cover": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
-    "coverUrl": { "type": "string" },
-    "featured": { "type": "boolean", "default": false },
-    "order": { "type": "integer", "default": 0 }
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "string"
+    },
+    "excerpt": {
+      "type": "text"
+    },
+    "body": {
+      "type": "richtext"
+    },
+    "author": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "date": {
+      "type": "date"
+    },
+    "cover": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "coverUrl": {
+      "type": "customField",
+      "customField": "global::image-url"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "order": {
+      "type": "integer",
+      "default": 0
+    }
   }
 }

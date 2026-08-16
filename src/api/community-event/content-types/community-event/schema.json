@@ -11,18 +11,52 @@
     "draftAndPublish": false
   },
   "attributes": {
-    "title": { "type": "string", "required": true },
-    "kicker": { "type": "string" },
-    "date": { "type": "string" },
-    "eventDate": { "type": "date" },
-    "time": { "type": "string" },
-    "venue": { "type": "string" },
-    "kind": { "type": "string" },
-    "description": { "type": "text" },
-    "serviceSlug": { "type": "string" },
-    "image": { "type": "string" },
-    "photo": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
-    "featured": { "type": "boolean", "default": false },
-    "order": { "type": "integer", "default": 0 }
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "kicker": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string"
+    },
+    "eventDate": {
+      "type": "date"
+    },
+    "time": {
+      "type": "string"
+    },
+    "venue": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "serviceSlug": {
+      "type": "string"
+    },
+    "image": {
+      "type": "customField",
+      "customField": "global::image-url"
+    },
+    "photo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "order": {
+      "type": "integer",
+      "default": 0
+    }
   }
 }

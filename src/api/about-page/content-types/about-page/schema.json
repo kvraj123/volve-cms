@@ -7,14 +7,39 @@
     "displayName": "About Page",
     "description": "Editable copy for the About page: the \"How It Began\" story (with image) and the \"Meet the Team\" section heading"
   },
-  "options": { "draftAndPublish": false },
+  "options": {
+    "draftAndPublish": false
+  },
   "attributes": {
-    "storyEyebrow": { "type": "string", "default": "How It Began" },
-    "storyHeading": { "type": "string", "default": "Rooted in Andheri, reaching further" },
-    "storyBody": { "type": "text" },
-    "storyImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
-    "storyImageUrl": { "type": "string" },
-    "teamEyebrow": { "type": "string", "default": "The People" },
-    "teamHeading": { "type": "string", "default": "Meet the Team" }
+    "storyEyebrow": {
+      "type": "string",
+      "default": "How It Began"
+    },
+    "storyHeading": {
+      "type": "string",
+      "default": "Rooted in Andheri, reaching further"
+    },
+    "storyBody": {
+      "type": "text"
+    },
+    "storyImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "storyImageUrl": {
+      "type": "customField",
+      "customField": "global::image-url"
+    },
+    "teamEyebrow": {
+      "type": "string",
+      "default": "The People"
+    },
+    "teamHeading": {
+      "type": "string",
+      "default": "Meet the Team"
+    }
   }
 }
