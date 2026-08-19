@@ -18,8 +18,20 @@ module.exports = ({ env }) => ({
    * rate-limit middleware keys on it — without this every request looks like it
    * comes from 127.0.0.1 and one visitor can exhaust everyone's quota) and Koa
    * knows the request arrived over HTTPS.
+   *
+   * MUST be the nested `{ koa }` shape. Strapi v5 reads `server.proxy.koa`
+   * (`@strapi/core/dist/services/server/index.js`: `proxy: config.get('server.proxy.koa')`)
+   * — the bare `proxy: true` that was correct in v4 resolves to `undefined` here and is
+   * silently ignored. That left `app.proxy` false in production, so Koa saw nginx's
+   * forwarded HTTPS request as plain HTTP and refused to set the Secure `koa.sess`
+   * cookie: `GET /api/connect/google` died with "Cannot send secure cookie over
+   * unencrypted connection" (a 500 with no other symptom, since it's the only route
+   * that signs a cookie). It also meant every visitor shared one rate-limit bucket.
+   *
+   * Sibling keys `proxy.global/http/https` are a different feature (outgoing HTTP
+   * proxy for Strapi's own requests) — don't confuse them with this one.
    */
-  proxy: env.bool('IS_PROXIED', false),
+  proxy: { koa: env.bool('IS_PROXIED', false) },
 
   app: {
     keys: env.array('APP_KEYS'),
