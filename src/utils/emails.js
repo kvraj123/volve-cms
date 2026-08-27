@@ -20,6 +20,18 @@
  *   bookingHtml(order) — sent on checkout; doubles as the entry pass shown at the studio
  */
 
+/**
+ * The studio address, and whether to print it.
+ *
+ * SHOW_VENUE is false while the location isn't fixed: an email is archived in
+ * someone's inbox forever, and a booking confirmation that doubles as an entry
+ * pass must not name a door that may move. Every use below is guarded, so
+ * flipping this back to true restores the address in the footer, the welcome
+ * and enquiry sign-offs, and each booked line's Venue row — nothing else to
+ * change. The web site's copy is hidden in the same spirit: see the commented
+ * blocks in `web/src/app/pages/contact.component.ts` and `shared/footer.component.ts`.
+ */
+const SHOW_VENUE = false;
 const VENUE =
   'Bungalow No.128, Aram Nagar Part-1, Seven Bungalows, Andheri (W), Mumbai-400006.';
 const SITE = (process.env.SITE_URL || 'https://myvolve.com').replace(/\/$/, '');
@@ -150,7 +162,7 @@ function shell({ preheader = '', body = '', footerNote = FOOTER_ACCOUNT }) {
         <tr><td bgcolor="${C.creamAlt}" class="vpad" style="border-radius:0 0 14px 14px;padding:22px 40px 26px;text-align:center;font-family:${SANS};font-size:12px;line-height:20px;color:${C.muted}">
           <div style="font-family:${SERIF};font-size:13px;letter-spacing:3px;color:${C.goldDeep};text-transform:uppercase">Arts &middot; Movement &middot; Community &middot; Transformation</div>
           <div style="height:14px;line-height:14px">&nbsp;</div>
-          <div>${esc(VENUE)}</div>
+          ${SHOW_VENUE ? `<div>${esc(VENUE)}</div>` : ''}
           <div style="padding-top:4px">
             <a href="${SITE}" style="color:${C.goldDeep};text-decoration:none">myvolve.com</a>
             &nbsp;&middot;&nbsp;
@@ -265,8 +277,10 @@ function welcomeText(user = {}) {
     ``,
     `See you on the floor,`,
     `Team Volve`,
-    VENUE,
-  ].join('\n');
+    SHOW_VENUE ? VENUE : null,
+  ]
+    .filter((l) => l !== null)
+    .join('\n');
 }
 
 /* ------------------------------------------------------------------ *
@@ -281,7 +295,7 @@ function itemCard(it) {
   if (it.startTime && it.endTime) rows.push(['Time', `${esc(it.startTime)} &ndash; ${esc(it.endTime)}`]);
   if (it.meta) rows.push(['Includes', esc(it.meta)]);
   if (it.priceLabel) rows.push(['Booked as', esc(it.priceLabel)]);
-  rows.push(['Venue', esc(VENUE)]);
+  if (SHOW_VENUE) rows.push(['Venue', esc(VENUE)]);
 
   return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:0 0 12px;background:${
     C.cream
@@ -427,7 +441,7 @@ function bookingText(order = {}) {
     if (it.startTime && it.endTime) lines.push(`    Time: ${it.startTime} - ${it.endTime}`);
     if (it.meta) lines.push(`    Includes: ${it.meta}`);
     if (it.priceLabel) lines.push(`    Booked as: ${it.priceLabel}`);
-    lines.push(`    Venue: ${VENUE}`);
+    if (SHOW_VENUE) lines.push(`    Venue: ${VENUE}`);
     lines.push(`    ${money(it.amount)}`);
   }
   lines.push(
@@ -442,9 +456,9 @@ function bookingText(order = {}) {
     `My bookings: ${SITE}/my-events`,
     ``,
     `Thank you for dancing with us,`,
-    `Team Volve`,
-    VENUE
+    `Team Volve`
   );
+  if (SHOW_VENUE) lines.push(VENUE);
   return lines.join('\n');
 }
 
@@ -597,7 +611,7 @@ function enquiryAckText(e = {}) {
     ``,
     `See you on the floor,`,
     `Team Volve`,
-    VENUE,
+    SHOW_VENUE ? VENUE : null,
   ]
     .filter((l) => l !== null)
     .join('\n');
