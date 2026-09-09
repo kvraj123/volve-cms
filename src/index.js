@@ -12,7 +12,7 @@
  * when it falls back to local data. Clear proof the switch works.
  */
 
-const { welcomeHtml, welcomeText } = require('./utils/emails');
+const { welcomeHtml, welcomeText, resetPasswordHtml } = require('./utils/emails');
 const { sendMail } = require('./utils/mailer');
 
 const UIDS = [
@@ -149,6 +149,59 @@ async function configureGoogleProvider(strapi) {
 
   await store.set({ value: grant });
   strapi.log.info(`[sso] Google provider enabled → returns to ${frontend}/connect/google/redirect`);
+}
+
+/**
+ * Configure the "forgot password" email from the environment, the same way the
+ * Google provider is — code is the source of truth, nothing to click in the admin.
+ *
+ * Two settings have to agree or the flow breaks in a way that looks like a bug
+ * in the frontend:
+ *   - `advanced.email_reset_password` is the URL Strapi puts in the email. It
+ *     must be the ANGULAR route (`<FRONTEND_URL>/reset-password`), not a Strapi
+ *     one — Strapi has no reset page of its own for site users. The controller
+ *     appends `?code=<token>`, which is what `pages/reset-password.component.ts`
+ *     reads. Out of the box this is `http://localhost:1337/admin`, so a
+ *     production email would send a customer into the admin panel.
+ *   - the `email.reset_password` template's `from`, or the mail goes out as
+ *     `no-reply@strapi.io` and GoDaddy's SMTP refuses to send it.
+ *
+ * Sending itself still needs SMTP_HOST + SMTP_PASSWORD (config/plugins.js) —
+ * without them the request 500s at the email step, which is the usual reason a
+ * reset "silently does nothing" in a fresh clone.
+ */
+async function configurePasswordReset(strapi) {
+  const frontend = (process.env.FRONTEND_URL || process.env.SITE_URL || 'http://localhost:4200').replace(/\/$/, '');
+  const from = process.env.EMAIL_FROM || 'Karan@myvolve.com';
+
+  const advancedStore = strapi.store({ type: 'plugin', name: 'users-permissions', key: 'advanced' });
+  const advanced = (await advancedStore.get()) || {};
+  const resetUrl = `${frontend}/reset-password`;
+  if (advanced.email_reset_password !== resetUrl) {
+    await advancedStore.set({ value: { ...advanced, email_reset_password: resetUrl } });
+  }
+
+  const emailStore = strapi.store({ type: 'plugin', name: 'users-permissions', key: 'email' });
+  const email = (await emailStore.get()) || {};
+  const existing = email.reset_password || {};
+
+  email.reset_password = {
+    display: 'Email.template.reset_password',
+    icon: 'sync',
+    ...existing,
+    options: {
+      ...(existing.options || {}),
+      from: { name: 'VOLVE', email: from },
+      response_email: '',
+      object: 'Reset your VOLVE password',
+      // The controller sends this one rendered string as BOTH text and html —
+      // there is no separate plain-text field to fill in here.
+      message: resetPasswordHtml(),
+    },
+  };
+
+  await emailStore.set({ value: email });
+  strapi.log.info(`[auth] password-reset email points at ${resetUrl}`);
 }
 
 async function seed(strapi, uid, rows) {
@@ -602,6 +655,7 @@ module.exports = {
       'api::payment.payment.verify',
     ]);
     await configureGoogleProvider(strapi);
+    await configurePasswordReset(strapi);
     await seed(strapi, 'api::dance-class.dance-class', CLASSES);
     await seed(strapi, 'api::instructor.instructor', INSTRUCTORS);
     await seed(strapi, 'api::testimonial.testimonial', TESTIMONIALS);

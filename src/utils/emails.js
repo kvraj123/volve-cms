@@ -617,9 +617,103 @@ function enquiryAckText(e = {}) {
     .join('\n');
 }
 
+/* ------------------------------------------------------------------ *
+ *  4. Password reset — the emailed link, for the site AND the admin panel
+ * ------------------------------------------------------------------ */
+
+/**
+ * These two are not sent by `sendMail` — they are TEMPLATES that Strapi renders
+ * itself, so they contain lodash placeholders rather than finished values:
+ *
+ *   site   `<%= URL %>?code=<%= TOKEN %>`   (users-permissions; URL comes from the
+ *                                            `email_reset_password` advanced setting)
+ *   admin  `<%= url %>`                     (the admin panel builds the whole link)
+ *
+ * The link is built through a sentinel because `button()` escapes its href — run
+ * `<%=` through esc() and it becomes `&lt;%=`, which renders as literal text in
+ * the email and leaves the button pointing nowhere. Nothing else in the HTML may
+ * contain `<%`, or Strapi's renderer will try to evaluate it.
+ *
+ * Deliberately no user data in the body: the value would be interpolated raw by
+ * the renderer (not through esc()), and the reader already knows whose inbox
+ * this is. See `configurePasswordReset` in `cms/src/index.js`.
+ */
+const LINK = '__VOLVE_RESET_LINK__';
+
+function resetBody({ heading, intro, expiry }) {
+  return shell({
+    preheader: 'Reset your Volve password — this link is single-use and expires shortly.',
+    body: `
+      ${eyebrow('Password reset')}
+      ${h1(heading)}
+      ${para(intro)}
+
+      <div style="padding-top:22px">
+        ${button('Choose a new password', LINK)}
+      </div>
+
+      ${para(
+        `Or paste this into your browser:<br><span style="font-family:${MONO};font-size:12px;color:${C.goldDeep};word-break:break-all">${LINK}</span>`,
+        `font-size:13px;line-height:22px;color:${C.muted}`
+      )}
+
+      ${rule}
+      ${para(
+        `${esc(expiry)} <strong style="color:${C.ink}">If you didn't ask for this, ignore this email</strong> — your password stays exactly as it is, and the link above does nothing until it's used.`,
+        `font-size:13px;line-height:22px;color:${C.muted}`
+      )}
+      ${para(
+        `Team Volve`,
+        `font-family:${SERIF};font-size:15px`
+      )}`,
+  });
+}
+
+/** Site visitors (`/api/auth/forgot-password`). */
+function resetPasswordHtml() {
+  return resetBody({
+    heading: `Reset your <span style="color:${C.goldDeep}">VOLVE</span> password`,
+    intro: `Someone — hopefully you — asked to reset the password on this Volve account. Use the button below to choose a new one.`,
+    expiry: 'This link can only be used once and expires shortly.',
+  }).replace(new RegExp(LINK, 'g'), '<%= URL %>?code=<%= TOKEN %>');
+}
+
+// No plain-text alternate for the site one: the users-permissions controller
+// sends `text: emailBody, html: emailBody` — one rendered template for both — so
+// a separate text version would be silently discarded. The admin panel below
+// does take one.
+
+/** Admin panel (Settings → forgot password). Its variables are lowercase. */
+function adminResetHtml() {
+  return resetBody({
+    heading: `Reset your <span style="color:${C.goldDeep}">VOLVE</span> admin password`,
+    intro: `A password reset was requested for your Volve admin account. Use the button below to set a new one — it opens the admin panel.`,
+    expiry: 'This link can only be used once.',
+  }).replace(new RegExp(LINK, 'g'), '<%= url %>');
+}
+
+function adminResetText() {
+  return [
+    `VOLVE — RESET YOUR ADMIN PASSWORD`,
+    ``,
+    `A password reset was requested for your Volve admin account.`,
+    `Open the link below to set a new one:`,
+    ``,
+    `<%= url %>`,
+    ``,
+    `This link can only be used once.`,
+    `If you didn't ask for this, ignore this email - your password stays as it is.`,
+    ``,
+    `Team Volve`,
+  ].join('\n');
+}
+
 module.exports = {
   welcomeHtml,
   welcomeText,
+  resetPasswordHtml,
+  adminResetHtml,
+  adminResetText,
   bookingHtml,
   bookingText,
   enquiryStudioHtml,

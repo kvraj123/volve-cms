@@ -20,9 +20,34 @@ const PREVIEW_ROUTES = {
   'api::service.service': (doc) => (doc && doc.key ? `/services/${doc.key}` : '/services'),
 };
 
+const { adminResetHtml, adminResetText } = require('../src/utils/emails');
+
 module.exports = ({ env }) => ({
   auth: {
     secret: env('ADMIN_JWT_SECRET'),
+  },
+
+  /**
+   * "Forgot your password?" on /admin/auth/login.
+   *
+   * Strapi builds the link itself as `<admin absolute URL>/auth/reset-password?code=…`,
+   * so **PUBLIC_URL must be set in production** (config/server.js) — otherwise the
+   * email arrives pointing at http://localhost:1337 and the reset can't be opened.
+   * Sending needs SMTP_HOST + SMTP_PASSWORD (config/plugins.js); without them the
+   * request fails at the email step, which is the usual reason this "does nothing".
+   *
+   * `from` matters too: the default is a strapi.io address, and GoDaddy's SMTP
+   * refuses to relay a From it doesn't own. Site visitors have their own template
+   * — see `configurePasswordReset` in src/index.js.
+   */
+  forgotPassword: {
+    from: env('EMAIL_FROM', 'Karan@myvolve.com'),
+    replyTo: env('EMAIL_REPLY_TO', env('EMAIL_FROM', 'Karan@myvolve.com')),
+    emailTemplate: {
+      subject: 'Reset your VOLVE admin password',
+      html: adminResetHtml(),
+      text: adminResetText(),
+    },
   },
 
   /**
