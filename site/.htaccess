@@ -1,0 +1,78 @@
+# VOLVE — Apache config for the Angular SPA on GoDaddy cPanel shared hosting.
+#
+# Lives in web/public/, so `ng build` copies it into dist/web/browser/ as an asset
+# and it lands in public_html automatically. Don't hand-edit it on the server.
+
+# --- SPA deep links ----------------------------------------------------------
+# Angular routes only exist in the browser. Without this, /classes returns Apache's
+# 404 on refresh or when the link is opened directly. (CLAUDE.md gotcha #5.)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Force HTTPS — the site is served over TLS and the API is https-only, so an
+  # http:// page would have every API call blocked as mixed content.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+  # Anything that exists on disk (JS, CSS, images) is served as-is.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Everything else is an Angular route -> hand it index.html and let the router
+  # sort it out. Includes /connect/google/redirect, the SSO landing route.
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# --- Caching -----------------------------------------------------------------
+# `ng build` fingerprints assets (outputHashing: all), so hashed files are safe to
+# cache forever. index.html must NOT be cached, or visitors keep booting the old
+# app after a deploy and load JS chunks that no longer exist.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|woff2?|ttf|eot|otf|svg|png|jpe?g|gif|webp|avif|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "^index\.html$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
+
+  # PWA control files. These are NOT fingerprinted, so the blanket .js rule above
+  # would pin them forever and a visitor's browser would keep running the old
+  # service worker — never noticing a deploy. Must come after that rule to win.
+  # (CLAUDE.md gotcha #16.)
+  <FilesMatch "^(ngsw-worker|ngsw\.json|safety-worker|worker-basic\.min)">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "^manifest\.webmanifest$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+
+  # Baseline security headers. No CSP here: the app loads Razorpay Checkout and
+  # Google Fonts at runtime, so a wrong CSP silently breaks payments — add one
+  # deliberately and test checkout, rather than guessing.
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# Shared hosting often doesn't know this extension, and a manifest served as
+# text/plain is ignored — the app silently stops being installable.
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml \
+    application/javascript application/json image/svg+xml application/manifest+json
+</IfModule>
+
+# Don't serve source maps publicly if a build ever emits them.
+<FilesMatch "\.map$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>
+
+ErrorDocument 404 /index.html

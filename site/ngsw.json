@@ -1,0 +1,194 @@
+{
+  "configVersion": 1,
+  "timestamp": 1789021501969,
+  "index": "/index.html",
+  "assetGroups": [
+    {
+      "name": "app",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [
+        "/chunk-3W43TJ72.js",
+        "/chunk-4PY63Q75.js",
+        "/chunk-5A4CQWXQ.js",
+        "/chunk-5FDIGNIU.js",
+        "/chunk-5HBAIHC4.js",
+        "/chunk-5OMKYFZF.js",
+        "/chunk-BUK4FDDH.js",
+        "/chunk-C5I3WJEK.js",
+        "/chunk-CINT6EUF.js",
+        "/chunk-DIWKSCKZ.js",
+        "/chunk-DL7AC77S.js",
+        "/chunk-DMUB5V4H.js",
+        "/chunk-E6QL33EF.js",
+        "/chunk-F6PTBKR5.js",
+        "/chunk-GUDJ4O54.js",
+        "/chunk-HYHC4JUB.js",
+        "/chunk-I7FUVGR4.js",
+        "/chunk-JFIISJ4Z.js",
+        "/chunk-JS4ZTQZG.js",
+        "/chunk-MGIO36S5.js",
+        "/chunk-MR4XOEQE.js",
+        "/chunk-OG5VSE3B.js",
+        "/chunk-QLSVE4HF.js",
+        "/chunk-SMNWUD3K.js",
+        "/chunk-TZSUEA23.js",
+        "/chunk-UH422FOX.js",
+        "/chunk-UIYE3LYF.js",
+        "/chunk-UV4VOBFB.js",
+        "/chunk-VASHJY22.js",
+        "/chunk-VMKJFYUC.js",
+        "/chunk-WICXFIKL.js",
+        "/chunk-YPLRZR3K.js",
+        "/favicon.ico",
+        "/index.html",
+        "/main-OKBHF7PE.js",
+        "/manifest.webmanifest",
+        "/styles-DXBL7WLW.css"
+      ],
+      "patterns": []
+    },
+    {
+      "name": "assets",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [
+        "/icons/apple-touch-icon.png",
+        "/icons/icon-128.png",
+        "/icons/icon-144.png",
+        "/icons/icon-152.png",
+        "/icons/icon-192.png",
+        "/icons/icon-384.png",
+        "/icons/icon-512.png",
+        "/icons/icon-72.png",
+        "/icons/icon-96.png",
+        "/icons/maskable-192.png",
+        "/icons/maskable-512.png",
+        "/images/README.txt",
+        "/images/fallback.svg",
+        "/images/hero-boy.png",
+        "/images/hero-girl.png",
+        "/images/hero-logo.png"
+      ],
+      "patterns": []
+    }
+  ],
+  "dataGroups": [
+    {
+      "name": "cms-content",
+      "patterns": [
+        "\\/api\\/dance-classes[^/]*[^/]*",
+        "\\/api\\/instructors[^/]*[^/]*",
+        "\\/api\\/testimonials[^/]*[^/]*",
+        "\\/api\\/community-events[^/]*[^/]*",
+        "\\/api\\/sessions[^/]*[^/]*",
+        "\\/api\\/services[^/]*[^/]*",
+        "\\/api\\/gallery-items[^/]*[^/]*",
+        "\\/api\\/blog-posts[^/]*[^/]*",
+        "\\/api\\/team-members[^/]*[^/]*",
+        "\\/api\\/about-page[^/]*[^/]*"
+      ],
+      "strategy": "freshness",
+      "maxSize": 60,
+      "maxAge": 86400000,
+      "timeoutMs": 5000,
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "version": 1
+    },
+    {
+      "name": "cms-media",
+      "patterns": [
+        "https:\\/\\/myvolve-634848780496-ap-south-1-an\\.s3\\.ap-south-1\\.amazonaws\\.com\\/.*"
+      ],
+      "strategy": "performance",
+      "maxSize": 120,
+      "maxAge": 2592000000,
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "version": 1
+    }
+  ],
+  "hashTable": {
+    "/chunk-3W43TJ72.js": "e70e2008cce6a5925cd637cb4dba9dfeffb5b5e8",
+    "/chunk-4PY63Q75.js": "c002ad36ab7e436c6c06bfbe448dd6de2141e7ab",
+    "/chunk-5A4CQWXQ.js": "77ad87ac6c290b1298cce7d7164015987704c15d",
+    "/chunk-5FDIGNIU.js": "9b89b2341d6639879817e7b8a8a91f39479b30f3",
+    "/chunk-5HBAIHC4.js": "f37f9c9935277066558786c123cc77aadee62c51",
+    "/chunk-5OMKYFZF.js": "4881866aa677bb83752d2fd27b08bb02f1c8f2a2",
+    "/chunk-BUK4FDDH.js": "c3cd9443ac27f4419a171ce07c624c3100cb11d2",
+    "/chunk-C5I3WJEK.js": "b00ebf1b29ca97cd812513e5954b1d0cb90f7c10",
+    "/chunk-CINT6EUF.js": "bd4375e13febd0549b9417f3b045921e8fa2b8af",
+    "/chunk-DIWKSCKZ.js": "0ffcdae8d7f81c7543291b0809e1809c1faa657d",
+    "/chunk-DL7AC77S.js": "4683bf4a6c7f758dc892f3ee86626a7af42cfa30",
+    "/chunk-DMUB5V4H.js": "14e5d50f726b56f26351e3d9fc5787606c28ac07",
+    "/chunk-E6QL33EF.js": "fed3da576fee512559925cd9dc387082552ebfcc",
+    "/chunk-F6PTBKR5.js": "79ef336b30a3a04d7876590593f825d010778f06",
+    "/chunk-GUDJ4O54.js": "09b410072d69dc506a80a4c5f8843ef1fa66f8ea",
+    "/chunk-HYHC4JUB.js": "56f33297d5256f65ac4ac27e3e08f5f5b0a248af",
+    "/chunk-I7FUVGR4.js": "51c3de936f05a706c057e10d1417947094d24937",
+    "/chunk-JFIISJ4Z.js": "014dc13b05246ee79d20377c6264b6ca051728df",
+    "/chunk-JS4ZTQZG.js": "0485c4d501c1508f5b4f7abb269b1e9a302479a0",
+    "/chunk-MGIO36S5.js": "1a65ab6458c85cdcd79494c45e5666dd599e2ca5",
+    "/chunk-MR4XOEQE.js": "69941cfd593721e45fba0658260098411c6e2ca0",
+    "/chunk-OG5VSE3B.js": "9f734694f6149fafe14cec2af99235340dad6d99",
+    "/chunk-QLSVE4HF.js": "e34f671b22463796f8227c841792e83eb41a7e40",
+    "/chunk-SMNWUD3K.js": "d2fbf3b35a1e4ec33fc0f1da9b6ed6e7fc53366f",
+    "/chunk-TZSUEA23.js": "e330d9b5a4798ba46a49a229e6072fb164b3851d",
+    "/chunk-UH422FOX.js": "2a858ca906181046f9111569bdbebb22920d9dfb",
+    "/chunk-UIYE3LYF.js": "68cbc293f9defb19fe00b3014b47b7fec7674187",
+    "/chunk-UV4VOBFB.js": "ce54f20fed8680801de56995e8dedabdb8ed3eda",
+    "/chunk-VASHJY22.js": "fcc5a0199063ec0d482aec1ac7841ca45dc50b5a",
+    "/chunk-VMKJFYUC.js": "df16418a911af32c1c62e3115f82302ca5f63950",
+    "/chunk-WICXFIKL.js": "4be8231c161ef69a42c8884c1685db0682f3cc34",
+    "/chunk-YPLRZR3K.js": "ef7fcf0a1287f76320c5279c28f5d23e920bb60b",
+    "/favicon.ico": "9c39f434fe1261f68c5e3eefdf734630d99c5670",
+    "/icons/apple-touch-icon.png": "08d9ec0f8205600e47bf23f3c2e0d766397aa0df",
+    "/icons/icon-128.png": "4dc801d1cec0324ccdb6f85e40f287564033a3c2",
+    "/icons/icon-144.png": "7891a642faf4b2f07074de05abd77fb204a43832",
+    "/icons/icon-152.png": "c876e2a58e99de3240c8e4ee1a6397706586763a",
+    "/icons/icon-192.png": "76fe08d6fa3b1508c0673860944af9d0d1ec66c3",
+    "/icons/icon-384.png": "fc830b653efa121d4e0314a4162b1dca7d5b88d3",
+    "/icons/icon-512.png": "2dfab8a0728d6a7d20c691b530fe80315001ff1e",
+    "/icons/icon-72.png": "982fb76d91a3c1ff3e626368459afa8f666d3885",
+    "/icons/icon-96.png": "69a776a13a2c3fb43a22452e8d5f7da91d765ff3",
+    "/icons/maskable-192.png": "241b5f77fe5a5b446d24185ec968c56060b324dd",
+    "/icons/maskable-512.png": "03a4ae9abff7769690760ea7b2aa4723f6ce8639",
+    "/images/README.txt": "398ad0a2ba2e4b67f95ed89243a9ee7202b0ff96",
+    "/images/fallback.svg": "8c14dfd1d989143bb7705b39d86ef1edceafbef0",
+    "/images/hero-boy.png": "cd9db0ce5381960964fc52f32e42b628e9a8c6ce",
+    "/images/hero-girl.png": "80ab5d3a8fca0712bcbf705ac9a1c1e251a7f757",
+    "/images/hero-logo.png": "248dd1dd83b8712836a0a4ba87b05af795a3457f",
+    "/index.html": "049cf53c4401fe4ee47fa64a9225016f064ee220",
+    "/main-OKBHF7PE.js": "142364cf578ae21d04d204602a7b4c9113eb541a",
+    "/manifest.webmanifest": "6c6d465412a164ea215d1e848dfd3a3f29fcc819",
+    "/styles-DXBL7WLW.css": "96a0ee1cf5bbe80a832b5a147a1c5425e8c2d733"
+  },
+  "navigationUrls": [
+    {
+      "positive": true,
+      "regex": "^\\/.*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*\\.[^/]*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*__[^/]*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*__[^/]*\\/.*$"
+    }
+  ],
+  "navigationRequestStrategy": "performance"
+}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="VOLVE">
+  <!--
+    Shown wherever a CMS image is missing or fails to load (404 from S3).
+    Referenced by FALLBACK_IMAGE in web/src/app/core/image-fallback.ts — swap
+    that constant for a real photo any time; nothing else needs to change.
+
+    Designed to survive background-size:cover at any aspect ratio: the mark sits
+    dead centre and the surrounding area is plain gradient, so cropping only
+    ever trims empty ground.
+  -->
+  <defs>
+    <linearGradient id="fbGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6e9bf"/>
+      <stop offset=".45" stop-color="#d9b65a"/>
+      <stop offset="1" stop-color="#9c7530"/>
+    </linearGradient>
+    <linearGradient id="fbGround" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a2913"/>
+      <stop offset="1" stop-color="#15100a"/>
+    </linearGradient>
+    <radialGradient id="fbHalo" cx="50%" cy="44%" r="42%">
+      <stop offset="0" stop-color="#c9a24b" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#c9a24b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#fbGround)"/>
+  <rect width="800" height="600" fill="url(#fbHalo)"/>
+
+  <!-- Enso ring + yin-yang, the same mark as #ensoMark in index.html -->
+  <g transform="translate(400,262) scale(1.15)">
+    <circle cx="0" cy="0" r="47" fill="none" stroke="url(#fbGold)" stroke-width="3.4"
+            stroke-linecap="round" stroke-dasharray="252 38" stroke-dashoffset="18"
+            transform="rotate(-18)" opacity=".95"/>
+    <circle r="33" fill="url(#fbGold)"/>
+    <path d="M0,-33 A33,33 0 0,1 0,33 A16.5,16.5 0 0,1 0,0 A16.5,16.5 0 0,0 0,-33 Z" fill="#15100a"/>
+    <circle cx="0" cy="-16.5" r="5.6" fill="url(#fbGold)"/>
+    <circle cx="0" cy="16.5" r="5.6" fill="#15100a"/>
+  </g>
+
+  <text x="393" y="392" text-anchor="middle"
+        font-family="Cinzel, 'Cormorant Garamond', Georgia, serif"
+        font-size="42" letter-spacing="14" fill="url(#fbGold)" opacity=".9">VOLVE</text>
+  <text x="397" y="424" text-anchor="middle"
+        font-family="Jost, 'Poppins', Arial, sans-serif"
+        font-size="13" letter-spacing="5.5" fill="#c9a24b" opacity=".5">IMAGE UNAVAILABLE</text>
+</svg>
